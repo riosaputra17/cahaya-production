@@ -140,6 +140,19 @@
 <script setup>
 import { ref, computed } from "vue";
 
+const props = defineProps({
+    customEvents: {
+        type: Array,
+        default: () => [],
+    },
+});
+
+const formatImageUrl = (url) => {
+    if (!url) return "/img/event_corp.jpg";
+    if (url.startsWith("http") || url.startsWith("/")) return url;
+    return `/storage/${url}`;
+};
+
 // Referensi untuk menggeser carousel secara manual menggunakan panah
 const carouselContainer = ref(null);
 
@@ -165,56 +178,23 @@ const categories = [
 ];
 const activeFilter = ref("Semua Event");
 
-// Data Portofolio Event (Silakan sesuaikan dengan foto asli Anda nanti)
-const events = [
-    {
-        id: 1,
-        type: "Corporate",
-        status: "Sukses Terlaksana",
-        title: "Family Gathering PT. Shindengen Indonesia",
-        location: "Cikarang, Jawa Barat",
-        image: "/img/event_corp.jpg",
-    },
-    {
-        id: 2,
-        type: "Konser & Festival",
-        status: "Sukses Terlaksana",
-        title: "Pesta Rakyat Cibitung 2025",
-        location: "Lapangan Utama Cibitung",
-        image: "/img/event_konser.jpg",
-    },
-    {
-        id: 3,
-        type: "Pensi",
-        status: "Sukses Terlaksana",
-        title: "Pentas Seni SMAN 1",
-        location: "Bekasi, Jawa Barat",
-        image: "/img/event_pensi.jpg",
-    },
-    {
-        id: 4,
-        type: "Private Party",
-        status: "Sukses Terlaksana",
-        title: "Anniversary Gala Dinner",
-        location: "Hotel Aston, Bekasi",
-        image: "/img/event_gala.jpg",
-    },
-    {
-        id: 5,
-        type: "Corporate",
-        status: "Sukses Terlaksana",
-        title: "Product Launching Exhibition",
-        location: "Jakarta Expo Center",
-        image: "/img/event_launch.jpg",
-    },
-];
+const allEvents = computed(() => {
+    return (props.customEvents || []).map((evt) => ({
+        id: evt.id,
+        type: evt.category || evt.type || 'Corporate',
+        status: evt.status || 'Sukses Terlaksana',
+        title: evt.title,
+        location: evt.location,
+        image: formatImageUrl(evt.image),
+    }));
+});
 
 // Computed property untuk memfilter event secara langsung saat kategori diklik
 const filteredEvents = computed(() => {
     if (activeFilter.value === "Semua Event") {
-        return events;
+        return allEvents.value;
     }
-    return events.filter((event) => event.type === activeFilter.value);
+    return allEvents.value.filter((event) => event.type === activeFilter.value);
 });
 </script>
 

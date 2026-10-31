@@ -31,10 +31,19 @@ class HeroSlideForm
                     ->required()
                     ->default('#event'),
                 FileUpload::make('bg_image')
+                    ->label('Foto Background (Opsional)')
                     ->image()
-                    ->required(),
+                    ->disk('public')
+                    ->directory('hero-slides')
+                    ->nullable()
+                    ->helperText('Kosongkan jika hanya ingin update judul/deskripsi tanpa mengganti foto banner.'),
                 FileUpload::make('thumbnail_image')
-                    ->image(),
+                    ->label('Foto Thumbnail Slider (Opsional)')
+                    ->image()
+                    ->disk('public')
+                    ->directory('hero-slides/thumbnails')
+                    ->nullable()
+                    ->helperText('Opsional. Jika kosong, akan otomatis mengikuti foto background.'),
                 TextInput::make('order')
                     ->required()
                     ->numeric()

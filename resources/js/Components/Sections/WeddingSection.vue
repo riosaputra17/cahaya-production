@@ -31,7 +31,7 @@
                 class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-10"
             >
                 <div
-                    v-for="(pkg, index) in weddingPackages"
+                    v-for="(pkg, index) in displayPackages"
                     :key="index"
                     class="group relative overflow-hidden rounded-lg min-h-[450px] lg:min-h-[650px] flex flex-col justify-end cursor-pointer shadow-xl hover:shadow-2xl border border-gray-200 transition-all duration-500"
                 >
@@ -215,14 +215,32 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
+
+const props = defineProps({
+    customPackages: {
+        type: Array,
+        default: () => [],
+    },
+    adminPhone: {
+        type: String,
+        default: "6281234567890",
+    },
+});
 
 const adminPhoneNumber = "6281234567890";
 
+const formatImageUrl = (url) => {
+    if (!url) return "/img/product/PriceList_wd2.jpg";
+    if (url.startsWith("http") || url.startsWith("/")) return url;
+    return `/storage/${url}`;
+};
+
 const getWhatsappWeddingUrl = (pkg) => {
     if (!pkg) return "#";
+    const phone = props.adminPhone || adminPhoneNumber;
     const message = `Halo Admin Cahaya Production, saya ingin booking / konsultasi untuk ${pkg.name} (${pkg.price}). Mohon informasi jadwal pertemuan dan ketersediaan tanggalnya.`;
-    return `https://wa.me/${adminPhoneNumber}?text=${encodeURIComponent(message)}`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 };
 
 const selectedPackage = ref(null);
@@ -247,149 +265,42 @@ const formatCategoryName = (name) => {
     return names[name] || name;
 };
 
-// Data Paket (Menambahkan 2 Class Warna berbeda untuk Kartu(Gelap) vs Modal(Terang))
-const weddingPackages = [
-    {
-        name: "Silver Package",
-        price: "Rp 20 Juta",
-        bgImage: "/img/product/PriceList_wd2.jpg",
-        cardColorClass: "text-slate-300", // Warna di kartu (background gelap)
-        modalColorClass: "text-slate-700", // Warna di modal (background terang)
-        bgBadgeClass: "bg-slate-500",
-        summary: [
-            "Decoration Lengkap 6 Meter",
-            "Tenda & Perlengkapan",
-            "Make up 3 Baju",
-            "Foto & Video",
-        ],
-        details: {
-            makeUp: [
-                "Make Up Pengantin",
-                "Busana Pengantin 3 (1 Akad, 2 Resepsi)",
-                "Melati Segar, Hena, Softlens",
-                "Make Up Orang Tua & Busana",
-                "Make Up Pagar Ayu & Busana",
-            ],
-            dekorasi: [
-                "Dekorasi Pelaminan 6 Meter",
-                "Fresh Flower mix Artificial",
-                "Panggung & Taman",
-                "Kursi Pelaminan 1 Set",
-                "Kotak Amplop",
-                "Welcome Sign",
-            ],
-            tenda: [
-                "Tenda 96 Meter",
-                "Karpet Jalan",
-                "Kursi Futura 100 Pcs",
-                "Meja Tamu 4",
-                "Meja Prasmanan 2",
-                "Kipas Blower 2",
-                "Perlengkapan Makan (Sesuai Kebutuhan)",
-            ],
-            dokumentasi: [
-                "Foto & Video Shooting",
-                "Cetak 1 Album Foto",
-                "Video 32GB",
-            ],
-        },
-    },
-    {
-        name: "Gold Package",
-        price: "Rp 25 Juta",
-        bgImage: "/img/product/PriceList_wd3.jpg",
-        cardColorClass: "text-yellow-400",
-        modalColorClass: "text-yellow-600",
-        bgBadgeClass: "bg-yellow-500",
-        summary: [
-            "Decoration Lengkap 6 Meter",
-            "Tenda & Perlengkapan",
-            "Make up 4 Baju",
-            "Foto & Video",
-        ],
-        details: {
-            makeUp: [
-                "Make Up Pengantin",
-                "Busana Pengantin 4 (1 Akad, 3 Resepsi)",
-                "Melati Segar, Hena, Softlens",
-                "Make Up Orang Tua & Busana",
-                "Make Up Pagar Ayu & Busana",
-            ],
-            dekorasi: [
-                "Dekorasi Pelaminan 6 Meter",
-                "Fresh Flower mix Artificial",
-                "Panggung & Taman",
-                "Kursi Pelaminan 1 Set",
-                "Kotak Amplop",
-                "Welcome Sign",
-                "Kursi Akad 4",
-                "Akrilik 6 Pcs",
-                "Janur",
-            ],
-            tenda: [
-                "Tenda 128 Meter",
-                "Karpet Jalan",
-                "Kursi Futura 100 Pcs",
-                "Meja Tamu 5",
-                "Meja Prasmanan 2",
-                "Kipas Blower 2",
-                "Perlengkapan Makan (Sesuai Kebutuhan)",
-            ],
-            dokumentasi: [
-                "Foto & Video Shooting",
-                "Cetak 1 Album Foto",
-                "Video 64GB",
-            ],
-        },
-    },
-    {
-        name: "Platinum Package",
-        price: "Rp 30 Juta",
-        bgImage: "/img/slide2.png",
-        cardColorClass: "text-rose-300",
-        modalColorClass: "text-rose-600",
-        bgBadgeClass: "bg-rose-500",
-        summary: [
-            "Decoration Lengkap 8 Meter",
-            "Taman Jalan & Lighting",
-            "Make up 4 Baju",
-            "Foto & Video",
-        ],
-        details: {
-            makeUp: [
-                "Make Up Pengantin",
-                "Busana Pengantin 4 (1 Akad, 3 Resepsi)",
-                "Melati Segar, Hena, Softlens",
-                "Make Up Orang Tua & Busana",
-                "Make Up Pagar Ayu & Busana",
-            ],
-            dekorasi: [
-                "Dekorasi Pelaminan 8 Meter",
-                "Fresh Flower mix Artificial",
-                "Panggung & Taman 12 Pcs Akrilik",
-                "Kursi Pelaminan 1 Set",
-                "Kotak Amplop",
-                "Welcome Sign",
-                "Kursi Akad 4",
-                "Janur",
-            ],
-            tenda: [
-                "Tenda 160 Meter",
-                "Karpet Jalan",
-                "Kursi Futura 150 Pcs",
-                "Meja Tamu 5",
-                "Meja Prasmanan 2",
-                "Kipas Blower 3",
-                "Perlengkapan Makan (Sesuai Kebutuhan)",
-            ],
-            dokumentasi: [
-                "Foto & Video Shooting",
-                "Cetak 1 Album Foto",
-                "Video 64GB",
-            ],
-        },
-    },
-];
+const displayPackages = computed(() => {
+    return (props.customPackages || []).map((pkg, idx) => {
+        const details = {
+            makeUp: [],
+            dekorasi: [],
+            tenda: [],
+            dokumentasi: [],
+        };
+        if (pkg.items && Array.isArray(pkg.items)) {
+            pkg.items.forEach((item) => {
+                const cat = item.category || 'dekorasi';
+                if (!details[cat]) details[cat] = [];
+                details[cat].push(item.item_name);
+            });
+        }
+
+        const colorThemes = [
+            { card: 'text-slate-300', modal: 'text-slate-700', badge: 'bg-slate-500' },
+            { card: 'text-yellow-400', modal: 'text-yellow-600', badge: 'bg-yellow-500' },
+            { card: 'text-rose-300', modal: 'text-rose-600', badge: 'bg-rose-500' },
+        ];
+        const theme = colorThemes[idx % colorThemes.length];
+
+        return {
+            id: pkg.id,
+            name: pkg.name,
+            price: pkg.price_display || pkg.price,
+            bgImage: formatImageUrl(pkg.bg_image || pkg.bgImage),
+            cardColorClass: theme.card,
+            modalColorClass: theme.modal,
+            bgBadgeClass: theme.badge,
+            summary: Array.isArray(pkg.summary_points) ? pkg.summary_points : [],
+            details,
+        };
+    });
+});
 </script>
 
 <style scoped>

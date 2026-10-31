@@ -147,7 +147,14 @@
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { ref, computed } from "vue";
+
+const props = defineProps({
+    customFaqs: {
+        type: Array,
+        default: () => [],
+    },
+});
 
 // Data Angka Pencapaian (Trust Stats)
 const trustStats = [
@@ -197,29 +204,14 @@ const bookingSteps = [
     },
 ];
 
-// Data FAQ
-const faqList = [
-    {
-        question: "Wilayah mana saja yang dicakup oleh layanan Cahaya Production?",
-        answer: "Kami berbasis di Bekasi - Cikarang dan secara rutin melayani seluruh area Jabodetabek, Karawang, Purwakarta, Subang, hingga kota-kota lain di Jawa Barat dan sekitarnya.",
-    },
-    {
-        question: "Kapan tim kru mulai melakukan loading dan instalasi alat di lokasi?",
-        answer: "Untuk event panggung besar, konser, atau live streaming, tim kami biasanya melakukan loading H-1 atau minimal 6-8 jam sebelum acara dimulai agar proses soundcheck maksimal dan aman.",
-    },
-    {
-        question: "Apakah bisa request daftar lagu (setlist) atau konsep khusus?",
-        answer: "Sangat bisa. Anda dapat berkoordinasi langsung dengan tim kami untuk menentukan genre, daftar lagu favorit, maupun susunan hiburan khusus sesuai tema acara Anda.",
-    },
-    {
-        question: "Bagaimana jika kami hanya membutuhkan sewa alat tertentu (genset, lighting, atau sound saja)?",
-        answer: "Kami melayani sewa satuan (ala carte) seperti genset silent, panggung rigging, lighting beam, LED videotron, hingga multi-camera streaming. Silakan hubungi admin kami untuk penawaran kustom.",
-    },
-    {
-        question: "Bagaimana skema pembayaran dan jaminan tanggal booking?",
-        answer: "Tanggal acara resmi terkunci setelah pembayaran DP sebesar 30-50%. Sisa pelunasan dapat diselesaikan H-1 atau setelah seluruh setup panggung selesai di lokasi sebelum acara dimulai.",
-    },
-];
+// Data FAQ Langsung dari Database
+const faqList = computed(() => {
+    return (props.customFaqs || []).map((faq) => ({
+        id: faq.id,
+        question: faq.question,
+        answer: faq.answer,
+    }));
+});
 
 const activeFaq = ref(0);
 

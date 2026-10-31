@@ -10,4 +10,19 @@ class GalleryPhoto extends Model
     use HasFactory;
 
     protected $guarded = [];
+
+    protected static function booted(): void
+    {
+        static::creating(function ($photo) {
+            if (empty($photo->image_path)) {
+                $photo->image_path = '/img/product/PriceList3.png';
+            }
+        });
+
+        static::updating(function ($photo) {
+            if (empty($photo->image_path)) {
+                $photo->image_path = $photo->getOriginal('image_path') ?: '/img/product/PriceList3.png';
+            }
+        });
+    }
 }

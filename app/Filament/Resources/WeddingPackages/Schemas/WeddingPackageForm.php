@@ -23,8 +23,12 @@ class WeddingPackageForm
                     ->label('Teks Tampilan Harga (misal: Rp 20 Juta)')
                     ->required(),
                 FileUpload::make('bg_image')
-                    ->label('Foto Background')
-                    ->image(),
+                    ->label('Foto Background (Opsional)')
+                    ->image()
+                    ->disk('public')
+                    ->directory('wedding-packages')
+                    ->nullable()
+                    ->helperText('Kosongkan jika hanya ingin update detail teks/harga tanpa mengubah foto.'),
                 TagsInput::make('summary_points')
                     ->label('Poin Ringkasan di Kartu Depan')
                     ->placeholder('Ketik poin lalu tekan Enter'),

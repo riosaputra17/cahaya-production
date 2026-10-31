@@ -30,8 +30,12 @@ class MusicPackageForm
                     ->label('Teks Tampilan Harga (misal: Rp 30 Juta)')
                     ->required(),
                 FileUpload::make('bg_image')
-                    ->label('Foto Background')
-                    ->image(),
+                    ->label('Foto Background (Opsional)')
+                    ->image()
+                    ->disk('public')
+                    ->directory('music-packages')
+                    ->nullable()
+                    ->helperText('Kosongkan jika hanya ingin update detail teks/harga tanpa mengubah foto.'),
                 Toggle::make('is_popular')
                     ->label('Best Seller (Populer)'),
                 TextInput::make('order')

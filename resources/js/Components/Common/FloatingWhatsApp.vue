@@ -42,14 +42,24 @@
 
 <script setup>
 import { computed } from "vue";
+import { useLandingData } from "../../composables/useLandingData";
 
-const adminPhoneNumber = "6281234567890";
-const defaultMessage =
-    "Halo Admin Cahaya Production, saya ingin konsultasi mengenai layanan event / musik / wedding.";
+const { landingData } = useLandingData();
+
+const adminPhoneNumber = computed(() => {
+    return landingData.value.settings?.admin_whatsapp_number || "6281234567890";
+});
+
+const defaultMessage = computed(() => {
+    return (
+        landingData.value.settings?.default_whatsapp_message ||
+        "Halo Admin Cahaya Production, saya ingin konsultasi mengenai layanan event / musik / wedding."
+    );
+});
 
 const whatsappUrl = computed(() => {
-    return `https://wa.me/${adminPhoneNumber}?text=${encodeURIComponent(
-        defaultMessage,
+    return `https://wa.me/${adminPhoneNumber.value}?text=${encodeURIComponent(
+        defaultMessage.value,
     )}`;
 });
 </script>

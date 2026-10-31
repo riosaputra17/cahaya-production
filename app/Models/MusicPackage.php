@@ -12,6 +12,21 @@ class MusicPackage extends Model
 
     protected $guarded = [];
 
+    protected static function booted(): void
+    {
+        static::creating(function ($pkg) {
+            if (empty($pkg->bg_image)) {
+                $pkg->bg_image = '/img/product/PriceList3.png';
+            }
+        });
+
+        static::updating(function ($pkg) {
+            if (empty($pkg->bg_image)) {
+                $pkg->bg_image = $pkg->getOriginal('bg_image') ?: '/img/product/PriceList3.png';
+            }
+        });
+    }
+
     public function features(): HasMany
     {
         return $this->hasMany(MusicPackageFeature::class)->orderBy('order');

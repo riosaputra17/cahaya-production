@@ -18,8 +18,12 @@ class GalleryPhotoForm
                 TextInput::make('category')
                     ->required(),
                 FileUpload::make('image_path')
+                    ->label('Foto Galeri (Opsional)')
                     ->image()
-                    ->required(),
+                    ->disk('public')
+                    ->directory('gallery-photos')
+                    ->nullable()
+                    ->helperText('Kosongkan jika hanya ingin update judul/kategori tanpa mengganti foto.'),
                 TextInput::make('order')
                     ->required()
                     ->numeric()

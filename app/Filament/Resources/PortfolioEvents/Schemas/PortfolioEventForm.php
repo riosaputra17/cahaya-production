@@ -24,8 +24,12 @@ class PortfolioEventForm
                 TextInput::make('location')
                     ->required(),
                 FileUpload::make('image')
+                    ->label('Foto Event (Opsional)')
                     ->image()
-                    ->required(),
+                    ->disk('public')
+                    ->directory('portfolio-events')
+                    ->nullable()
+                    ->helperText('Kosongkan jika hanya ingin update judul/lokasi/status tanpa mengganti foto.'),
                 DatePicker::make('event_date'),
                 TextInput::make('order')
                     ->required()

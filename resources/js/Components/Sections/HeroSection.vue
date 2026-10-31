@@ -106,72 +106,29 @@ const props = defineProps({
     },
 });
 
-const defaultSlides = [
-    {
-        id: 1,
-        title: "Cahaya Production: Your Sound, Your Moment",
-        description:
-            "Bekerja sama dengan produser dan musisi terbaik untuk menghadirkan kualitas audio premium di setiap acara Anda.",
-        button1Text: "Layanan Musik",
-        button1Link: "#music",
-        button2Text: "Portofolio Event",
-        button2Link: "#event",
-        backgroundImage: "/img/slide.png",
-        thumbnailImage: "/img/slide.png",
-    },
-    {
-        id: 2,
-        title: "Elegant Weddings by Cahaya",
-        description:
-            "Ciptakan simfoni cinta yang tak terlupakan dengan layanan perencanaan dan hiburan pernikahan eksklusif kami.",
-        button1Text: "Paket Wedding",
-        button1Link: "#wedding",
-        button2Text: "Galeri Foto",
-        button2Link: "#gallery",
-        backgroundImage: "/img/slide2.png",
-        thumbnailImage: "/img/slide2.png",
-    },
-    {
-        id: 3,
-        title: "Capture Every Precious Memory",
-        description:
-            "Layanan dokumentasi foto dan video profesional untuk mengabadikan setiap detik kebahagiaan Anda.",
-        button1Text: "Galeri Foto",
-        button1Link: "#gallery",
-        button2Text: "Hubungi Kami",
-        button2Link: "#contact",
-        backgroundImage: "/img/slide3.png",
-        thumbnailImage: "/img/slide3.png",
-    },
-];
+const formatImg = (url) => {
+    if (!url) return "/img/slide.png";
+    if (url.startsWith("http") || url.startsWith("/")) return url;
+    return `/storage/${url}`;
+};
 
 const activeSlidesData = computed(() => {
-    if (props.customSlides && props.customSlides.length > 0) {
-        return props.customSlides.map((slide) => {
-            const formatImg = (url) => {
-                if (!url) return "/img/slide.png";
-                if (url.startsWith("http") || url.startsWith("/")) return url;
-                return `/storage/${url}`;
-            };
-            return {
-                id: slide.id,
-                title: slide.title,
-                description: slide.description,
-                button1Text: slide.button1_text,
-                button1Link: slide.button1_link,
-                button2Text: slide.button2_text,
-                button2Link: slide.button2_link,
-                backgroundImage: formatImg(slide.bg_image),
-                thumbnailImage: formatImg(slide.thumbnail_image || slide.bg_image),
-            };
-        });
-    }
-    return defaultSlides;
+    return (props.customSlides || []).map((slide) => ({
+        id: slide.id,
+        title: slide.title,
+        description: slide.description,
+        button1Text: slide.button1_text,
+        button1Link: slide.button1_link,
+        button2Text: slide.button2_text,
+        button2Link: slide.button2_link,
+        backgroundImage: formatImg(slide.bg_image),
+        thumbnailImage: formatImg(slide.thumbnail_image || slide.bg_image),
+    }));
 });
 
 const currentSlideIndex = ref(0);
 const activeSlide = computed(
-    () => activeSlidesData.value[currentSlideIndex.value] || activeSlidesData.value[0],
+    () => activeSlidesData.value[currentSlideIndex.value] || activeSlidesData.value[0] || null,
 );
 let timer = null;
 

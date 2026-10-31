@@ -16,6 +16,21 @@ class WeddingPackage extends Model
         'summary_points' => 'array',
     ];
 
+    protected static function booted(): void
+    {
+        static::creating(function ($pkg) {
+            if (empty($pkg->bg_image)) {
+                $pkg->bg_image = '/img/product/PriceList_wd2.jpg';
+            }
+        });
+
+        static::updating(function ($pkg) {
+            if (empty($pkg->bg_image)) {
+                $pkg->bg_image = $pkg->getOriginal('bg_image') ?: '/img/product/PriceList_wd2.jpg';
+            }
+        });
+    }
+
     public function items(): HasMany
     {
         return $this->hasMany(WeddingPackageItem::class)->orderBy('order');

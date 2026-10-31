@@ -219,30 +219,38 @@
 <script setup>
 import { ref, computed } from "vue";
 
+const props = defineProps({
+    customVideos: {
+        type: Array,
+        default: () => [],
+    },
+    customPhotos: {
+        type: Array,
+        default: () => [],
+    },
+});
+
+const formatImageUrl = (url) => {
+    if (!url) return "/img/gallery/actor4.jpg";
+    if (url.startsWith("http") || url.startsWith("/")) return url;
+    return `/storage/${url}`;
+};
+
 // --- BAGIAN VIDEO YOUTUBE ---
-// Anda HANYA PERLU menaruh link youtube biasa (watch?v=) atau (youtu.be) di sini.
-const rawVideos = [
-    {
-        title: "Konser Dangdut Full Spesial",
-        url: "https://youtu.be/I1QzqrNyxx8?si=cTTHEhNMOZ8o-Plx",
-    },
-    {
-        title: "Aftermovie Wedding Platinum",
-        url: "https://youtu.be/ENOREXWFtBE?si=GvNCLOQ54menpK7N",
-    },
-    {
-        title: "Pentas Seni SMAN 1",
-        url: "https://youtu.be/6CWYvvjIiIw?si=9jnYqhxfWkpWsl9G",
-    },
-];
+const allVideos = computed(() => {
+    return (props.customVideos || []).map((v) => ({
+        title: v.title,
+        url: v.youtube_url || v.url,
+    }));
+});
 
 // Fungsi pintar pembuat Thumbnail & Embed URL otomatis dari link YouTube
 const formattedVideos = computed(() => {
-    return rawVideos.map((video) => {
+    return allVideos.value.map((video) => {
         // Ekstrak ID Video YouTube dari berbagai format link
         const regExp =
             /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-        const match = video.url.match(regExp);
+        const match = (video.url || "").match(regExp);
         const videoId = match && match[2].length === 11 ? match[2] : null;
 
         return {
@@ -263,61 +271,18 @@ const formattedVideos = computed(() => {
 const categories = ["All", "Wedding", "Music", "Event"];
 const activeFilter = ref("All");
 
-// Data Foto-foto
-const photos = [
-    {
-        type: "image",
-        category: "Wedding",
-        title: "Akad Nikah Outdoor",
-        src: "/img/gallery/actor4.jpg",
-    },
-    {
-        type: "image",
-        category: "Event",
-        title: "Gala Dinner Corporate",
-        src: "/img/gallery/actor3.jpg",
-    },
-    {
-        type: "image",
-        category: "Music",
-        title: "Band Ambyar Stage",
-        src: "/img/gallery/actor2.jpg",
-    },
-    {
-        type: "image",
-        category: "Wedding",
-        title: "Pelaminan Platinum",
-        src: "/img/gallery/elvi.jpg",
-    },
-    {
-        type: "image",
-        category: "Music",
-        title: "Setup Organ Tunggal",
-        src: "/img/gallery/gian.jpg",
-    },
-    {
-        type: "image",
-        category: "Event",
-        title: "Festival Pensi",
-        src: "/img/gallery/tenda_2.jpg",
-    },
-    {
-        type: "image",
-        category: "Wedding",
-        title: "Detail Dekorasi Gold",
-        src: "/img/gallery/tenda_3.jpg",
-    },
-    {
-        type: "image",
-        category: "Event",
-        title: "Gathering Karyawan",
-        src: "/img/gallery/tenda_4.jpg",
-    },
-];
+const allPhotos = computed(() => {
+    return (props.customPhotos || []).map((p) => ({
+        type: 'image',
+        category: p.category || 'Event',
+        title: p.title,
+        src: formatImageUrl(p.image_path || p.src),
+    }));
+});
 
 const filteredPhotos = computed(() => {
-    if (activeFilter.value === "All") return photos;
-    return photos.filter((photo) => photo.category === activeFilter.value);
+    if (activeFilter.value === "All") return allPhotos.value;
+    return allPhotos.value.filter((photo) => photo.category === activeFilter.value);
 });
 
 // --- LIGHTBOX STATE ---

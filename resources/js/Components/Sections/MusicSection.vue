@@ -157,85 +157,19 @@ const formatImageUrl = (url) => {
     return `/storage/${url}`;
 };
 
-const defaultPackages = [
-    {
-        name: "Dangdut Full Live",
-        price: "Rp 30 Juta",
-        isPopular: true,
-        bgImage: "/img/product/PriceList3.png",
-        features: [
-            "Line Array 20.000 Watt",
-            "Panggung 10x8 & Cover Sound",
-            "Peralatan Musik Full Set",
-            "Lighting Fullset",
-            "Live Streaming 4 Camera",
-            "Genset 2 Unit",
-            "Singer 6 & MC Musik 1",
-        ],
-    },
-    {
-        name: "Band Ambyar Live",
-        price: "Rp 15 Juta",
-        isPopular: false,
-        bgImage: "/img/product/organtunggal1.png",
-        features: [
-            "Line Array 10.000 Watt",
-            "Panggung 8x6 & Lighting",
-            "Musik Dangdut & Band",
-            "Lighting Semi Set",
-            "Live Streaming 3 Camera",
-            "Genset 1 Unit",
-            "Singer 5 & MC Musik 1",
-        ],
-    },
-    {
-        name: "Organ Tunggal 1",
-        price: "Rp 9 Juta",
-        isPopular: false,
-        bgImage: "/img/product/PriceList2.jpg",
-        features: [
-            "Line Array 10.000 Watt",
-            "Panggung 6x6 & Lighting",
-            "Peralatan Musik Full Set",
-            "Lighting Set Organ Tunggal",
-            "Genset 1 Unit",
-            "Singer 4 & MC Musik 1",
-        ],
-    },
-    {
-        name: "Organ Tunggal 2",
-        price: "Rp 7 Juta",
-        isPopular: false,
-        bgImage: "/img/product/PriceList2.jpg",
-        features: [
-            "Ground Stage 8.000 Watt",
-            "Panggung 6x6",
-            "Peralatan Musik Full Set",
-            "Lighting",
-            "Singer 4 & MC Musik 1",
-        ],
-    },
-];
-
 const activePackages = computed(() => {
-    if (props.customPackages && props.customPackages.length > 0) {
-        return props.customPackages.map((pkg) => {
-            const features = (pkg.features || []).map((f) =>
-                typeof f === "object" ? f.feature_name : f,
-            );
-            return {
-                ...pkg,
-                features,
-                bgImage: pkg.bg_image || pkg.bgImage,
-                price: pkg.price_display || pkg.price,
-                isPopular:
-                    pkg.is_popular !== undefined
-                        ? pkg.is_popular
-                        : pkg.isPopular,
-            };
-        });
-    }
-    return defaultPackages;
+    return (props.customPackages || []).map((pkg) => {
+        const features = (pkg.features || []).map((f) =>
+            typeof f === "object" ? f.feature_name : f,
+        );
+        return {
+            ...pkg,
+            features,
+            bgImage: pkg.bg_image || pkg.bgImage,
+            price: pkg.price_display || pkg.price,
+            isPopular: Boolean(pkg.is_popular),
+        };
+    });
 });
 
 const getWhatsappPackageUrl = (packageName) => {
