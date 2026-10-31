@@ -44,24 +44,26 @@
                             {{ activeSlide.title }}
                         </h1>
                         <p
-                            class="text-base md:text-lg text-gray-200 mb-8 max-w-md leading-relaxed drop-shadow-sm"
+                            class="text-base md:text-lg text-gray-200 mb-8 max-w-md leading-relaxed drop-shadow-sm font-light"
                         >
                             {{ activeSlide.description }}
                         </p>
 
-                        <!-- TOMBOL DIKEMBALIKAN KE VERSI DIAGONAL SWIPE -->
+                        <!-- TOMBOL CTA DIAGONAL SWIPE DENGAN ANCHOR AKTIF -->
                         <div class="flex flex-row gap-3 mt-4">
-                            <button
-                                class="relative z-10 overflow-hidden rounded-full border border-blue-500 px-4 md:px-8 py-2 md:py-3 text-xs md:text-base font-bold uppercase tracking-widest text-blue-400 transition-colors duration-500 hover:text-white shadow-lg before:absolute before:top-0 before:-left-10 before:-z-10 before:h-full before:w-0 before:-skew-x-[45deg] before:bg-blue-500 before:transition-all before:duration-700 hover:before:w-[160%] w-1/2 md:w-auto"
+                            <a
+                                :href="activeSlide.button1Link"
+                                class="relative z-10 overflow-hidden rounded-full border border-red-600 px-4 md:px-8 py-2 md:py-3 text-xs md:text-base font-bold uppercase tracking-widest text-white transition-colors duration-500 hover:text-white shadow-lg before:absolute before:top-0 before:-left-10 before:-z-10 before:h-full before:w-0 before:-skew-x-[45deg] before:bg-red-600 before:transition-all before:duration-700 hover:before:w-[160%] w-1/2 md:w-auto text-center flex items-center justify-center cursor-pointer"
                             >
                                 {{ activeSlide.button1Text }}
-                            </button>
+                            </a>
 
-                            <button
-                                class="relative z-10 overflow-hidden rounded-full border border-gray-300 px-4 md:px-8 py-2 md:py-3 text-xs md:text-base font-bold uppercase tracking-widest text-gray-300 transition-colors duration-500 hover:text-gray-900 shadow-lg before:absolute before:top-0 before:-left-10 before:-z-10 before:h-full before:w-0 before:-skew-x-[45deg] before:bg-gray-300 before:transition-all before:duration-700 hover:before:w-[160%] w-1/2 md:w-auto"
+                            <a
+                                :href="activeSlide.button2Link"
+                                class="relative z-10 overflow-hidden rounded-full border border-gray-300 px-4 md:px-8 py-2 md:py-3 text-xs md:text-base font-bold uppercase tracking-widest text-gray-300 transition-colors duration-500 hover:text-gray-900 shadow-lg before:absolute before:top-0 before:-left-10 before:-z-10 before:h-full before:w-0 before:-skew-x-[45deg] before:bg-gray-300 before:transition-all before:duration-700 hover:before:w-[160%] w-1/2 md:w-auto text-center flex items-center justify-center cursor-pointer"
                             >
                                 {{ activeSlide.button2Text }}
-                            </button>
+                            </a>
                         </div>
                     </div>
                 </transition>
@@ -104,7 +106,9 @@ const slidesData = [
         description:
             "Bekerja sama dengan produser dan musisi terbaik untuk menghadirkan kualitas audio premium di setiap acara Anda.",
         button1Text: "Layanan Musik",
-        button2Text: "Portofolio",
+        button1Link: "#music",
+        button2Text: "Portofolio Event",
+        button2Link: "#event",
         backgroundImage: "/img/slide.png",
         thumbnailImage: "/img/slide.png",
     },
@@ -114,7 +118,9 @@ const slidesData = [
         description:
             "Ciptakan simfoni cinta yang tak terlupakan dengan layanan perencanaan dan hiburan pernikahan eksklusif kami.",
         button1Text: "Paket Wedding",
-        button2Text: "Testimoni",
+        button1Link: "#wedding",
+        button2Text: "Galeri Foto",
+        button2Link: "#gallery",
         backgroundImage: "/img/slide2.png",
         thumbnailImage: "/img/slide2.png",
     },
@@ -124,7 +130,9 @@ const slidesData = [
         description:
             "Layanan dokumentasi foto dan video profesional untuk mengabadikan setiap detik kebahagiaan Anda.",
         button1Text: "Galeri Foto",
+        button1Link: "#gallery",
         button2Text: "Hubungi Kami",
+        button2Link: "#contact",
         backgroundImage: "/img/slide3.png",
         thumbnailImage: "/img/slide3.png",
     },

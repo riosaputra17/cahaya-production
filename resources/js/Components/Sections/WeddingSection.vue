@@ -190,8 +190,11 @@
                     <div
                         class="relative z-10 px-8 py-6 border-t border-gray-300 bg-white/60 flex justify-end"
                     >
-                        <button
-                            class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded-full uppercase tracking-widest text-xs transition-colors duration-300 flex items-center shadow-lg"
+                        <a
+                            :href="getWhatsappWeddingUrl(selectedPackage)"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-full uppercase tracking-widest text-xs transition-colors duration-300 flex items-center shadow-lg"
                         >
                             <svg
                                 class="w-4 h-4 mr-2"
@@ -203,7 +206,7 @@
                                 />
                             </svg>
                             Booking via WhatsApp
-                        </button>
+                        </a>
                     </div>
                 </div>
             </div>
@@ -213,6 +216,14 @@
 
 <script setup>
 import { ref } from "vue";
+
+const adminPhoneNumber = "6281234567890";
+
+const getWhatsappWeddingUrl = (pkg) => {
+    if (!pkg) return "#";
+    const message = `Halo Admin Cahaya Production, saya ingin booking / konsultasi untuk ${pkg.name} (${pkg.price}). Mohon informasi jadwal pertemuan dan ketersediaan tanggalnya.`;
+    return `https://wa.me/${adminPhoneNumber}?text=${encodeURIComponent(message)}`;
+};
 
 const selectedPackage = ref(null);
 
