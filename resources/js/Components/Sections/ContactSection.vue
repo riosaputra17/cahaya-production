@@ -204,7 +204,7 @@
                         Basecamp & Studio
                     </h4>
                     <p class="text-xs text-neutral-300 font-light tracking-wide">
-                        Bekasi - Cikarang, Jawa Barat
+                        {{ locationText }}
                     </p>
                 </div>
                 <div>
@@ -214,7 +214,7 @@
                         Konsultasi Acara
                     </h4>
                     <p class="text-xs text-neutral-300 font-light tracking-wide">
-                        Senin - Minggu: 08.00 - 22.00 WIB
+                        {{ hoursText }}
                     </p>
                 </div>
                 <div>
@@ -224,7 +224,7 @@
                         Layanan Resmi
                     </h4>
                     <p class="text-xs text-neutral-300 font-light tracking-wide">
-                        Music, Sound, Wedding & Event Organizer
+                        {{ specializationText }}
                     </p>
                 </div>
             </div>
@@ -233,23 +233,60 @@
 </template>
 
 <script setup>
-import { ref, computed } from "vue";
+import { computed } from "vue";
 
-// Nomor WhatsApp Admin (format internasional)
-const adminPhoneNumber = ref("6281234567890");
+const props = defineProps({
+    customSettings: {
+        type: Object,
+        default: null,
+    },
+    adminPhone: {
+        type: String,
+        default: "6281234567890",
+    },
+});
 
-// Template pesan otomatis ke admin WhatsApp
-const defaultMessage =
-    "Halo Admin Cahaya Production, saya ingin konsultasi mengenai layanan event / musik / wedding.";
+const adminPhoneNumber = computed(() => {
+    return (
+        props.customSettings?.admin_whatsapp_number ||
+        props.adminPhone ||
+        "6281234567890"
+    );
+});
 
-// Direct link WhatsApp
+const defaultMessage = computed(() => {
+    return (
+        props.customSettings?.default_whatsapp_message ||
+        "Halo Admin Cahaya Production, saya ingin konsultasi mengenai layanan event / musik / wedding."
+    );
+});
+
+const locationText = computed(() => {
+    return (
+        props.customSettings?.basecamp_location || "Bekasi - Cikarang, Jawa Barat"
+    );
+});
+
+const hoursText = computed(() => {
+    return (
+        props.customSettings?.operational_hours ||
+        "Senin - Minggu: 08.00 - 22.00 WIB"
+    );
+});
+
+const specializationText = computed(() => {
+    return (
+        props.customSettings?.specialization_text ||
+        "Music, Sound, Wedding & Event Organizer"
+    );
+});
+
 const whatsappUrl = computed(() => {
     return `https://wa.me/${adminPhoneNumber.value}?text=${encodeURIComponent(
-        defaultMessage,
+        defaultMessage.value,
     )}`;
 });
 
-// Daftar Akun Sosial Media Resmi (Clean Minimalist Monochrome)
 const socialLinks = computed(() => [
     {
         name: "WhatsApp",
@@ -261,25 +298,25 @@ const socialLinks = computed(() => [
         name: "Instagram",
         handle: "@cahayaproduction",
         icon: "instagram",
-        url: "https://instagram.com",
+        url: props.customSettings?.instagram_url || "https://instagram.com",
     },
     {
         name: "TikTok",
         handle: "@cahayaproduction",
         icon: "tiktok",
-        url: "https://tiktok.com",
+        url: props.customSettings?.tiktok_url || "https://tiktok.com",
     },
     {
         name: "YouTube",
         handle: "Cahaya Official",
         icon: "youtube",
-        url: "https://youtube.com",
+        url: props.customSettings?.youtube_url || "https://youtube.com",
     },
     {
         name: "Facebook",
         handle: "Cahaya Production",
         icon: "facebook",
-        url: "https://facebook.com",
+        url: props.customSettings?.facebook_url || "https://facebook.com",
     },
 ]);
 </script>

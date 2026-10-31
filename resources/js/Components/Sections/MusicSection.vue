@@ -31,19 +31,19 @@
             </div>
         </div>
 
-        <!-- GRID KARTU (FULL BACKGROUND IMAGE SEPERTI AWAL DENGAN HARGA DI BAWAH) -->
+        <!-- GRID KARTU -->
         <div class="w-full px-4 md:px-8 lg:px-12 relative z-10">
             <div
                 class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
             >
                 <div
-                    v-for="(pkg, index) in packages"
+                    v-for="(pkg, index) in activePackages"
                     :key="index"
                     class="group relative overflow-hidden rounded-xl min-h-[520px] lg:min-h-[580px] flex flex-col justify-end shadow-xl border border-gray-200 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1 cursor-pointer bg-neutral-950"
                 >
                     <!-- Background Image (Luas Penuh Seluruh Kartu) -->
                     <img
-                        :src="pkg.bgImage"
+                        :src="formatImageUrl(pkg.bgImage)"
                         :alt="pkg.name"
                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
@@ -57,7 +57,7 @@
                     <div
                         class="relative z-10 p-6 md:p-8 flex flex-col h-full justify-end text-left"
                     >
-                        <!-- Badge Best Seller (di atas judul) -->
+                        <!-- Badge Best Seller -->
                         <div v-if="pkg.isPopular" class="mb-3">
                             <span
                                 class="bg-red-600 text-white text-[10px] font-black tracking-widest uppercase px-3 py-1.5 rounded-full shadow-md"
@@ -138,16 +138,26 @@
 </template>
 
 <script setup>
-const adminPhoneNumber = "6281234567890";
+import { computed } from "vue";
 
-const getWhatsappPackageUrl = (packageName) => {
-    const message = `Halo Admin Cahaya Production, saya ingin memesan / konsultasi mengenai ${packageName}. Mohon informasi jadwal dan ketersediaan tanggalnya.`;
-    return `https://wa.me/${adminPhoneNumber}?text=${encodeURIComponent(
-        message,
-    )}`;
+const props = defineProps({
+    customPackages: {
+        type: Array,
+        default: () => [],
+    },
+    adminPhone: {
+        type: String,
+        default: "6281234567890",
+    },
+});
+
+const formatImageUrl = (url) => {
+    if (!url) return "/img/product/PriceList3.png";
+    if (url.startsWith("http") || url.startsWith("/")) return url;
+    return `/storage/${url}`;
 };
 
-const packages = [
+const defaultPackages = [
     {
         name: "Dangdut Full Live",
         price: "Rp 30 Juta",
@@ -206,4 +216,31 @@ const packages = [
         ],
     },
 ];
+
+const activePackages = computed(() => {
+    if (props.customPackages && props.customPackages.length > 0) {
+        return props.customPackages.map((pkg) => {
+            const features = (pkg.features || []).map((f) =>
+                typeof f === "object" ? f.feature_name : f,
+            );
+            return {
+                ...pkg,
+                features,
+                bgImage: pkg.bg_image || pkg.bgImage,
+                price: pkg.price_display || pkg.price,
+                isPopular:
+                    pkg.is_popular !== undefined
+                        ? pkg.is_popular
+                        : pkg.isPopular,
+            };
+        });
+    }
+    return defaultPackages;
+});
+
+const getWhatsappPackageUrl = (packageName) => {
+    const phone = props.adminPhone || "6281234567890";
+    const message = `Halo Admin Cahaya Production, saya ingin memesan / konsultasi mengenai ${packageName}. Mohon informasi jadwal dan ketersediaan tanggalnya.`;
+    return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+};
 </script>

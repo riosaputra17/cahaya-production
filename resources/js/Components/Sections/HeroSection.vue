@@ -11,7 +11,7 @@
                 class="relative w-full h-full"
             >
                 <div
-                    v-for="(slide, index) in slidesData"
+                    v-for="(slide, index) in activeSlidesData"
                     :key="slide.id"
                     v-show="index === currentSlideIndex"
                     class="absolute inset-0 w-full h-full"
@@ -26,15 +26,15 @@
             </transition-group>
         </div>
 
-        <!-- AREA KONTEN & NAVIGASI (Sejajar dengan Navbar) -->
+        <!-- AREA KONTEN & NAVIGASI -->
         <div class="absolute bottom-12 md:bottom-30 left-0 w-full z-10">
-            <!-- max-w-7xl mx-auto px-4 md:px-8 memastikan sejajar dengan logo Navbar -->
             <div
                 class="w-full px-4 md:px-8 flex flex-col md:flex-row justify-between items-end gap-10"
             >
                 <!-- BAGIAN KIRI: Teks & Tombol -->
                 <transition name="slide-up" mode="out-in">
                     <div
+                        v-if="activeSlide"
                         :key="currentSlideIndex"
                         class="max-w-xl text-left w-full"
                     >
@@ -71,7 +71,7 @@
                 <!-- BAGIAN KANAN: Thumbnail -->
                 <div class="flex items-center gap-4 pb-2 md:pb-0">
                     <button
-                        v-for="(slide, index) in slidesData"
+                        v-for="(slide, index) in activeSlidesData"
                         :key="'thumb-' + slide.id"
                         @click="manualGoToSlide(index)"
                         class="relative w-20 h-14 md:w-24 md:h-16 lg:w-32 lg:h-20 rounded-xl overflow-hidden shadow-2xl border-2 transition-all duration-500"
@@ -99,7 +99,14 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from "vue";
 
-const slidesData = [
+const props = defineProps({
+    customSlides: {
+        type: Array,
+        default: () => [],
+    },
+});
+
+const defaultSlides = [
     {
         id: 1,
         title: "Cahaya Production: Your Sound, Your Moment",
@@ -138,12 +145,39 @@ const slidesData = [
     },
 ];
 
+const activeSlidesData = computed(() => {
+    if (props.customSlides && props.customSlides.length > 0) {
+        return props.customSlides.map((slide) => {
+            const formatImg = (url) => {
+                if (!url) return "/img/slide.png";
+                if (url.startsWith("http") || url.startsWith("/")) return url;
+                return `/storage/${url}`;
+            };
+            return {
+                id: slide.id,
+                title: slide.title,
+                description: slide.description,
+                button1Text: slide.button1_text,
+                button1Link: slide.button1_link,
+                button2Text: slide.button2_text,
+                button2Link: slide.button2_link,
+                backgroundImage: formatImg(slide.bg_image),
+                thumbnailImage: formatImg(slide.thumbnail_image || slide.bg_image),
+            };
+        });
+    }
+    return defaultSlides;
+});
+
 const currentSlideIndex = ref(0);
-const activeSlide = computed(() => slidesData[currentSlideIndex.value]);
+const activeSlide = computed(
+    () => activeSlidesData.value[currentSlideIndex.value] || activeSlidesData.value[0],
+);
 let timer = null;
 
 const nextSlide = () => {
-    currentSlideIndex.value = (currentSlideIndex.value + 1) % slidesData.length;
+    if (activeSlidesData.value.length === 0) return;
+    currentSlideIndex.value = (currentSlideIndex.value + 1) % activeSlidesData.value.length;
 };
 
 const manualGoToSlide = (index) => {
