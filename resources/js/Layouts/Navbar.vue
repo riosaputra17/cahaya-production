@@ -15,19 +15,24 @@
                         href="#home"
                         class="group flex items-center transition-all duration-300"
                         :class="textClass"
+                        title="Cahaya Production"
                     >
-                        <span
-                            class="text-xl md:text-3xl font-bold tracking-tight"
-                            >Cahaya</span
-                        >
-                        <span
-                            class="text-xl md:text-3xl font-light ml-1 md:ml-2 opacity-90"
-                            >Production</span
-                        >
-                        <span
-                            class="text-red-600 font-black text-2xl md:text-3xl ml-0.5 transition-transform duration-300 ease-out group-hover:translate-x-1.5"
-                            >.</span
-                        >
+                        <!-- GIBSON HERITAGE STYLE LOGO -->
+                        <div class="flex flex-col items-start select-none">
+                            <div class="flex items-baseline leading-none">
+                                <span
+                                    class="font-gibson text-3xl md:text-4xl tracking-wide transform -rotate-3 -skew-x-6 inline-block transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-1"
+                                >
+                                    Cahaya
+                                </span>
+                                <span class="text-red-600 font-sans font-black text-2xl md:text-3xl ml-0.5 inline-block transform -rotate-3">.</span>
+                            </div>
+                            <span
+                                class="text-[8px] md:text-[9px] font-sans font-black uppercase tracking-[0.35em] opacity-75 -mt-0.5 ml-1 transition-opacity group-hover:opacity-100"
+                            >
+                                Production
+                            </span>
+                        </div>
                     </a>
                 </div>
 
