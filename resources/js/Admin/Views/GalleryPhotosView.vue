@@ -113,7 +113,7 @@
         <BaseModal
             :show="uploadModalOpen"
             title="Upload Foto ke Galeri"
-            subtitle="Pilih hingga 20 foto sekaligus â€” otomatis dikompresi ke WebP agar website tetap ringan"
+            subtitle="Pilih hingga 20 foto sekaligus — otomatis dikompresi ke WebP agar website tetap ringan"
             size="lg"
             @close="uploadModalOpen = false"
         >

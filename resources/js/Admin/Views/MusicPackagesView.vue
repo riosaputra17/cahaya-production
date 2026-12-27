@@ -58,7 +58,7 @@
 
                     <div class="absolute bottom-3.5 left-4 right-4 text-white">
                         <p v-if="pkg.tier || pkg.scale" class="text-[11px] font-semibold text-red-300 uppercase tracking-wider">
-                            {{ [pkg.tier, pkg.scale].filter(Boolean).join(" â€¢ ") }}
+                            {{ [pkg.tier, pkg.scale].filter(Boolean).join(" • ") }}
                         </p>
                         <h3 class="text-xl font-extrabold leading-tight mt-0.5">{{ pkg.name }}</h3>
                         <p class="text-2xl font-black text-amber-400 mt-1">{{ pkg.price_display }}</p>

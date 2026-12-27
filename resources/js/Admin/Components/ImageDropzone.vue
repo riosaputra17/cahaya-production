@@ -63,7 +63,7 @@
                     {{ multiple ? "Seret & lepas banyak foto ke sini" : "Klik atau seret foto ke sini" }}
                 </p>
                 <p class="text-xs text-slate-500 mt-1">
-                    {{ hint || (multiple ? "Format JPG, PNG, WebP â€¢ Maks. 5 MB/foto â€¢ Otomatis dioptimasi ke WebP" : "Format JPG, PNG, WebP â€¢ Maks. 5 MB â€¢ Otomatis dioptimasi ke WebP") }}
+                    {{ hint || (multiple ? "Format JPG, PNG, WebP • Maks. 5 MB/foto • Otomatis dioptimasi ke WebP" : "Format JPG, PNG, WebP • Maks. 5 MB • Otomatis dioptimasi ke WebP") }}
                 </p>
             </div>
         </div>

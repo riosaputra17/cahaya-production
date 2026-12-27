@@ -155,7 +155,7 @@
                                 <p class="text-sm font-semibold text-slate-900 truncate">{{ item.title }}</p>
                                 <div class="flex items-center gap-2 mt-0.5">
                                     <span class="text-[11px] font-medium text-slate-500">{{ item.module }}</span>
-                                    <span class="text-slate-300">â€¢</span>
+                                    <span class="text-slate-300">&bull;</span>
                                     <span class="text-[11px] text-slate-400">{{ formatRelativeTime(item.updated_at) }}</span>
                                 </div>
                             </div>

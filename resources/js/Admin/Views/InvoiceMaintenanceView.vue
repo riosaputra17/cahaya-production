@@ -12,7 +12,7 @@
 
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold uppercase tracking-wider mb-3">
                 <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-                Next Step â€¢ Dalam Pengembangan
+                Next Step &bull; Dalam Pengembangan
             </span>
 
             <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -76,7 +76,7 @@ const roadmap = [
     {
         step: "01",
         title: "Terhubung ke Data Paket",
-        desc: "Cukup pilih klien dan paket musik/wedding yang sudah tersediaâ€”harga dan rincian fasilitas otomatis masuk ke draft invoice.",
+        desc: "Cukup pilih klien dan paket musik/wedding yang sudah tersedia — harga dan rincian fasilitas otomatis masuk ke draft invoice.",
     },
     {
         step: "02",
