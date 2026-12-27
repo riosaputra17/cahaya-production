@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::create('site_settings', function (Blueprint $table) {
             $table->id();
-            $table->string('admin_whatsapp_number')->default('6281234567890');
+            $table->string('admin_whatsapp_number')->default('6285714777238');
             $table->text('default_whatsapp_message')->nullable();
             $table->string('instagram_url')->nullable();
             $table->string('tiktok_url')->nullable();

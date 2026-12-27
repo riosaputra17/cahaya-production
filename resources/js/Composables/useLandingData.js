@@ -37,7 +37,7 @@ export function useLandingData() {
 
     const adminWhatsappNumber = computed(() => {
         return (
-            landingData.value.settings?.admin_whatsapp_number || "6281234567890"
+            landingData.value.settings?.admin_whatsapp_number || "6285714777238"
         );
     });
 

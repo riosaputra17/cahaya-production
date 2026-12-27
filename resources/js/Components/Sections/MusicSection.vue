@@ -45,6 +45,8 @@
                     <img
                         :src="formatImageUrl(pkg.bgImage)"
                         :alt="pkg.name"
+                        loading="lazy"
+                        decoding="async"
                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
 
@@ -147,12 +149,12 @@ const props = defineProps({
     },
     adminPhone: {
         type: String,
-        default: "6281234567890",
+        default: "6285714777238",
     },
 });
 
 const formatImageUrl = (url) => {
-    if (!url) return "/img/product/PriceList3.png";
+    if (!url) return "/img/product/PriceList3.webp";
     if (url.startsWith("http") || url.startsWith("/")) return url;
     return `/storage/${url}`;
 };
@@ -173,7 +175,7 @@ const activePackages = computed(() => {
 });
 
 const getWhatsappPackageUrl = (packageName) => {
-    const phone = props.adminPhone || "6281234567890";
+    const phone = props.adminPhone || "6285714777238";
     const message = `Halo Admin Cahaya Production, saya ingin memesan / konsultasi mengenai ${packageName}. Mohon informasi jadwal dan ketersediaan tanggalnya.`;
     return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 };

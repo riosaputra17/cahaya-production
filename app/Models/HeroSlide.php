@@ -15,13 +15,13 @@ class HeroSlide extends Model
     {
         static::creating(function ($slide) {
             if (empty($slide->bg_image)) {
-                $slide->bg_image = '/img/slide.png';
+                $slide->bg_image = '/img/slide.webp';
             }
         });
 
         static::updating(function ($slide) {
             if (empty($slide->bg_image)) {
-                $slide->bg_image = $slide->getOriginal('bg_image') ?: '/img/slide.png';
+                $slide->bg_image = $slide->getOriginal('bg_image') ?: '/img/slide.webp';
             }
         });
     }

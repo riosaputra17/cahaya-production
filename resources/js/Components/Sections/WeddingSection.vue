@@ -39,6 +39,8 @@
                     <img
                         :src="pkg.bgImage"
                         :alt="pkg.name"
+                        loading="lazy"
+                        decoding="async"
                         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <!-- Overlay Gradasi Hitam di KARTU -->
@@ -103,6 +105,7 @@
                     <img
                         :src="selectedPackage.bgImage"
                         :alt="selectedPackage.name"
+                        decoding="async"
                         class="absolute inset-0 w-full h-full object-cover"
                     />
                     <div
@@ -224,14 +227,14 @@ const props = defineProps({
     },
     adminPhone: {
         type: String,
-        default: "6281234567890",
+        default: "6285714777238",
     },
 });
 
-const adminPhoneNumber = "6281234567890";
+const adminPhoneNumber = "6285714777238";
 
 const formatImageUrl = (url) => {
-    if (!url) return "/img/product/PriceList_wd2.jpg";
+    if (!url) return "/img/product/PriceList_wd2.webp";
     if (url.startsWith("http") || url.startsWith("/")) return url;
     return `/storage/${url}`;
 };

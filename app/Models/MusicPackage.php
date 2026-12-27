@@ -16,13 +16,13 @@ class MusicPackage extends Model
     {
         static::creating(function ($pkg) {
             if (empty($pkg->bg_image)) {
-                $pkg->bg_image = '/img/product/PriceList3.png';
+                $pkg->bg_image = '/img/product/PriceList3.webp';
             }
         });
 
         static::updating(function ($pkg) {
             if (empty($pkg->bg_image)) {
-                $pkg->bg_image = $pkg->getOriginal('bg_image') ?: '/img/product/PriceList3.png';
+                $pkg->bg_image = $pkg->getOriginal('bg_image') ?: '/img/product/PriceList3.webp';
             }
         });
     }

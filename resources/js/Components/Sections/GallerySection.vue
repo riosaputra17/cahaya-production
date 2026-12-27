@@ -43,6 +43,8 @@
                         <img
                             :src="video.thumbnail"
                             :alt="video.title"
+                            loading="lazy"
+                            decoding="async"
                             class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
                         />
 
@@ -116,6 +118,7 @@
                             :alt="photo.title"
                             class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
                             loading="lazy"
+                            decoding="async"
                         />
 
                         <div
@@ -231,7 +234,7 @@ const props = defineProps({
 });
 
 const formatImageUrl = (url) => {
-    if (!url) return "/img/gallery/actor4.jpg";
+    if (!url) return "/img/gallery/actor4.webp";
     if (url.startsWith("http") || url.startsWith("/")) return url;
     return `/storage/${url}`;
 };
@@ -245,6 +248,9 @@ const allVideos = computed(() => {
 });
 
 // Fungsi pintar pembuat Thumbnail & Embed URL otomatis dari link YouTube
+
+
+
 const formattedVideos = computed(() => {
     return allVideos.value.map((video) => {
         // Ekstrak ID Video YouTube dari berbagai format link

@@ -242,7 +242,7 @@ const props = defineProps({
     },
     adminPhone: {
         type: String,
-        default: "6281234567890",
+        default: "6285714777238",
     },
 });
 
@@ -250,7 +250,7 @@ const adminPhoneNumber = computed(() => {
     return (
         props.customSettings?.admin_whatsapp_number ||
         props.adminPhone ||
-        "6281234567890"
+        "6285714777238"
     );
 });
 
@@ -290,31 +290,31 @@ const whatsappUrl = computed(() => {
 const socialLinks = computed(() => [
     {
         name: "WhatsApp",
-        handle: "Direct Admin",
+        handle: props.customSettings?.whatsapp_handle || "Direct Admin",
         icon: "whatsapp",
         url: whatsappUrl.value,
     },
     {
         name: "Instagram",
-        handle: "@cahayaproduction",
+        handle: props.customSettings?.instagram_handle || "@cahayaproduction",
         icon: "instagram",
         url: props.customSettings?.instagram_url || "https://instagram.com",
     },
     {
         name: "TikTok",
-        handle: "@cahayaproduction",
+        handle: props.customSettings?.tiktok_handle || "@cahayaproduction",
         icon: "tiktok",
         url: props.customSettings?.tiktok_url || "https://tiktok.com",
     },
     {
         name: "YouTube",
-        handle: "Cahaya Official",
+        handle: props.customSettings?.youtube_handle || "Cahaya Official",
         icon: "youtube",
         url: props.customSettings?.youtube_url || "https://youtube.com",
     },
     {
         name: "Facebook",
-        handle: "Cahaya Production",
+        handle: props.customSettings?.facebook_handle || "Cahaya Production",
         icon: "facebook",
         url: props.customSettings?.facebook_url || "https://facebook.com",
     },

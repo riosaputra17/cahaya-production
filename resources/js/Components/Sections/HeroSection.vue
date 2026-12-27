@@ -19,6 +19,9 @@
                     <img
                         :src="slide.backgroundImage"
                         :alt="slide.title"
+                        :loading="index === 0 ? 'eager' : 'lazy'"
+                        :fetchpriority="index === 0 ? 'high' : 'low'"
+                        decoding="async"
                         class="w-full h-full object-cover"
                     />
                     <div class="absolute inset-0 bg-black/50"></div>
@@ -83,6 +86,9 @@
                     >
                         <img
                             :src="slide.thumbnailImage"
+                            :alt="slide.title"
+                            loading="lazy"
+                            decoding="async"
                             class="w-full h-full object-cover"
                         />
                         <div
@@ -107,7 +113,7 @@ const props = defineProps({
 });
 
 const formatImg = (url) => {
-    if (!url) return "/img/slide.png";
+    if (!url) return "/img/slide.webp";
     if (url.startsWith("http") || url.startsWith("/")) return url;
     return `/storage/${url}`;
 };

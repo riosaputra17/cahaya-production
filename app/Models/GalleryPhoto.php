@@ -15,13 +15,13 @@ class GalleryPhoto extends Model
     {
         static::creating(function ($photo) {
             if (empty($photo->image_path)) {
-                $photo->image_path = '/img/product/PriceList3.png';
+                $photo->image_path = '/img/product/PriceList3.webp';
             }
         });
 
         static::updating(function ($photo) {
             if (empty($photo->image_path)) {
-                $photo->image_path = $photo->getOriginal('image_path') ?: '/img/product/PriceList3.png';
+                $photo->image_path = $photo->getOriginal('image_path') ?: '/img/product/PriceList3.webp';
             }
         });
     }

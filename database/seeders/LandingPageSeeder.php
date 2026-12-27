@@ -27,8 +27,8 @@ class LandingPageSeeder extends Seeder
                 'button1_link' => '#music',
                 'button2_text' => 'Portofolio Event',
                 'button2_link' => '#event',
-                'bg_image' => '/img/slide.png',
-                'thumbnail_image' => '/img/slide.png',
+                'bg_image' => '/img/slide.webp',
+                'thumbnail_image' => '/img/slide.webp',
                 'order' => 1,
             ],
             [
@@ -38,8 +38,8 @@ class LandingPageSeeder extends Seeder
                 'button1_link' => '#wedding',
                 'button2_text' => 'Galeri Foto',
                 'button2_link' => '#gallery',
-                'bg_image' => '/img/slide2.png',
-                'thumbnail_image' => '/img/slide2.png',
+                'bg_image' => '/img/slide2.webp',
+                'thumbnail_image' => '/img/slide2.webp',
                 'order' => 2,
             ],
             [
@@ -49,8 +49,8 @@ class LandingPageSeeder extends Seeder
                 'button1_link' => '#gallery',
                 'button2_text' => 'Hubungi Kami',
                 'button2_link' => '#contact',
-                'bg_image' => '/img/slide3.png',
-                'thumbnail_image' => '/img/slide3.png',
+                'bg_image' => '/img/slide3.webp',
+                'thumbnail_image' => '/img/slide3.webp',
                 'order' => 3,
             ],
         ];
@@ -67,7 +67,7 @@ class LandingPageSeeder extends Seeder
                 'price' => 30000000,
                 'price_display' => 'Rp 30 Juta',
                 'is_popular' => true,
-                'bg_image' => '/img/product/PriceList3.png',
+                'bg_image' => '/img/product/PriceList3.webp',
                 'order' => 1,
                 'features' => [
                     'Line Array 20.000 Watt',
@@ -86,7 +86,7 @@ class LandingPageSeeder extends Seeder
                 'price' => 15000000,
                 'price_display' => 'Rp 15 Juta',
                 'is_popular' => false,
-                'bg_image' => '/img/product/organtunggal1.png',
+                'bg_image' => '/img/product/organtunggal1.webp',
                 'order' => 2,
                 'features' => [
                     'Line Array 10.000 Watt',
@@ -105,7 +105,7 @@ class LandingPageSeeder extends Seeder
                 'price' => 9000000,
                 'price_display' => 'Rp 9 Juta',
                 'is_popular' => false,
-                'bg_image' => '/img/product/PriceList2.jpg',
+                'bg_image' => '/img/product/PriceList2.webp',
                 'order' => 3,
                 'features' => [
                     'Line Array 10.000 Watt',
@@ -123,7 +123,7 @@ class LandingPageSeeder extends Seeder
                 'price' => 7000000,
                 'price_display' => 'Rp 7 Juta',
                 'is_popular' => false,
-                'bg_image' => '/img/product/PriceList2.jpg',
+                'bg_image' => '/img/product/PriceList2.webp',
                 'order' => 4,
                 'features' => [
                     'Ground Stage 8.000 Watt',
@@ -153,7 +153,7 @@ class LandingPageSeeder extends Seeder
             [
                 'name' => 'Silver Package',
                 'price_display' => 'Rp 20 Juta',
-                'bg_image' => '/img/product/PriceList_wd2.jpg',
+                'bg_image' => '/img/product/PriceList_wd2.webp',
                 'order' => 1,
                 'summary_points' => [
                     'Decoration Lengkap 6 Meter',
@@ -192,7 +192,7 @@ class LandingPageSeeder extends Seeder
             [
                 'name' => 'Gold Package',
                 'price_display' => 'Rp 30 Juta',
-                'bg_image' => '/img/product/PriceList_wd1.jpg',
+                'bg_image' => '/img/product/PriceList_wd1.webp',
                 'order' => 2,
                 'summary_points' => [
                     'Pelaminan Eksklusif 8 Meter',
@@ -231,7 +231,7 @@ class LandingPageSeeder extends Seeder
             [
                 'name' => 'Platinum Package',
                 'price_display' => 'Rp 45 Juta',
-                'bg_image' => '/img/product/PriceList_wd3.png',
+                'bg_image' => '/img/product/PriceList_wd3.webp',
                 'order' => 3,
                 'summary_points' => [
                     'Pelaminan Megah 10-12 Meter',
@@ -355,12 +355,12 @@ class LandingPageSeeder extends Seeder
         }
 
         $photos = [
-            ['category' => 'Wedding', 'title' => 'Akad Nikah Outdoor', 'image_path' => '/img/gallery/actor4.jpg', 'order' => 1],
-            ['category' => 'Event', 'title' => 'Gala Dinner Corporate', 'image_path' => '/img/gallery/actor3.jpg', 'order' => 2],
-            ['category' => 'Music', 'title' => 'Band Ambyar Stage', 'image_path' => '/img/gallery/actor2.jpg', 'order' => 3],
-            ['category' => 'Wedding', 'title' => 'Pelaminan Platinum', 'image_path' => '/img/gallery/elvi.jpg', 'order' => 4],
-            ['category' => 'Music', 'title' => 'Setup Organ Tunggal', 'image_path' => '/img/gallery/gian.jpg', 'order' => 5],
-            ['category' => 'Event', 'title' => 'Festival Pensi', 'image_path' => '/img/gallery/tenda_2.jpg', 'order' => 6],
+            ['category' => 'Wedding', 'title' => 'Akad Nikah Outdoor', 'image_path' => '/img/gallery/actor4.webp', 'order' => 1],
+            ['category' => 'Event', 'title' => 'Gala Dinner Corporate', 'image_path' => '/img/gallery/actor3.webp', 'order' => 2],
+            ['category' => 'Music', 'title' => 'Band Ambyar Stage', 'image_path' => '/img/gallery/actor2.webp', 'order' => 3],
+            ['category' => 'Wedding', 'title' => 'Pelaminan Platinum', 'image_path' => '/img/gallery/elvi.webp', 'order' => 4],
+            ['category' => 'Music', 'title' => 'Setup Organ Tunggal', 'image_path' => '/img/gallery/gian.webp', 'order' => 5],
+            ['category' => 'Event', 'title' => 'Festival Pensi', 'image_path' => '/img/gallery/tenda_2.webp', 'order' => 6],
             ['category' => 'Wedding', 'title' => 'Detail Dekorasi Gold', 'image_path' => '/img/gallery/tenda_3.jpg', 'order' => 7],
             ['category' => 'Event', 'title' => 'Gathering Karyawan', 'image_path' => '/img/gallery/tenda_4.jpg', 'order' => 8],
         ];
@@ -402,7 +402,7 @@ class LandingPageSeeder extends Seeder
 
         // 7. SITE SETTINGS
         SiteSetting::create([
-            'admin_whatsapp_number' => '6281234567890',
+            'admin_whatsapp_number' => '6285714777238',
             'default_whatsapp_message' => 'Halo Admin Cahaya Production, saya ingin konsultasi mengenai layanan event / musik / wedding.',
             'instagram_url' => 'https://instagram.com',
             'tiktok_url' => 'https://tiktok.com',

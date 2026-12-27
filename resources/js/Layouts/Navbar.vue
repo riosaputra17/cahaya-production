@@ -99,7 +99,10 @@
                             ></path>
                         </svg>
                     </button>
-                    <button
+                    <a
+                        href="/admin"
+                        title="Login / Panel Admin"
+                        aria-label="Login atau buka Panel Admin"
                         class="transition-all transform hover:scale-110 hover:opacity-60 hidden sm:block"
                     >
                         <svg
@@ -115,7 +118,7 @@
                                 d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                             ></path>
                         </svg>
-                    </button>
+                    </a>
 
                     <button
                         @click="toggleSidebar"
@@ -196,9 +199,11 @@
                 >
 
                 <div class="flex gap-6 pt-4 text-gray-400">
-                    <span
+                    <a
+                        href="/admin"
+                        @click="closeSidebar"
                         class="hover:text-white cursor-pointer uppercase text-xs tracking-widest transition-colors"
-                        >Login</span
+                        >Login Admin</a
                     >
                     <span
                         class="hover:text-white cursor-pointer uppercase text-xs tracking-widest transition-colors"

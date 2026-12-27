@@ -47,7 +47,7 @@ import { useLandingData } from "../../composables/useLandingData";
 const { landingData } = useLandingData();
 
 const adminPhoneNumber = computed(() => {
-    return landingData.value.settings?.admin_whatsapp_number || "6281234567890";
+    return landingData.value.settings?.admin_whatsapp_number || "6285714777238";
 });
 
 const defaultMessage = computed(() => {

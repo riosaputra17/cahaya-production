@@ -20,13 +20,13 @@ class WeddingPackage extends Model
     {
         static::creating(function ($pkg) {
             if (empty($pkg->bg_image)) {
-                $pkg->bg_image = '/img/product/PriceList_wd2.jpg';
+                $pkg->bg_image = '/img/product/PriceList_wd2.webp';
             }
         });
 
         static::updating(function ($pkg) {
             if (empty($pkg->bg_image)) {
-                $pkg->bg_image = $pkg->getOriginal('bg_image') ?: '/img/product/PriceList_wd2.jpg';
+                $pkg->bg_image = $pkg->getOriginal('bg_image') ?: '/img/product/PriceList_wd2.webp';
             }
         });
     }

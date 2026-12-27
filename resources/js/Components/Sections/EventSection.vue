@@ -105,6 +105,8 @@
                         <img
                             :src="event.image"
                             :alt="event.title"
+                            loading="lazy"
+                            decoding="async"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                         <!-- Label tipe event di atas gambar -->
